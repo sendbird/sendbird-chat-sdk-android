@@ -1,5 +1,19 @@
 # Changelog
 
+## v4.36.7 (Dec 10, 2026)
+### Features
+- Added support for the estimated agent wait information in the AI agent conversation handoff
+    - `Handoff.estimatedAgentJoinAt: Long`
+    - `Handoff.firstAgentAssignedAt: Long`
+    - `Handoff.assignedAgent: ConversationAssignedAgent?`
+    - `Handoff.sendbirdDesk: ConversationSendbirdDesk?`
+    - `ConversationAssignedAgent` with `userId: String` and `name: String?`
+    - `ConversationSendbirdDesk` with `estimatedWaitMessages: ConversationEstimatedWaitMessages?`
+    - `ConversationEstimatedWaitMessages` with `language: String?`, `withTime: String?`, `withoutTime: String?` and `assigned: String?`
+
+### Bug Fixes
+- Fixed an issue where a failed message canceled from auto-resend could not be resent manually because it was saved without an error code.
+- Fixed an issue where the conversation handoff was dropped when a channel list, channel sync, or changelog response updated the channel.
 ## v4.36.6 (Nov 03, 2026)
 ### Improvements
 - Improved the internal handling of customer satisfaction survey submission and retrieval.
