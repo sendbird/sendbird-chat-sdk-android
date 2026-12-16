@@ -1,4 +1,12 @@
 # Changelog
+## v4.37.0 (Dec 16, 2026)
+### Features
+- Updated chat sdk to version 4.37.0
+- Added support for post-quantum cryptography (PQC) on connections to Sendbird, using hybrid key exchange (`X25519MLKEM768`), through Chat SDK 4.37.0. It's applied automatically when the device and the Sendbird server support it. Otherwise, the SDK connects as before.
+    - Android 17 (API 37) and later: no setup is needed.
+    - Android 16 (API 36) and earlier: add `org.conscrypt:conscrypt-android` 2.6.0 or later to your app.
+        - If your app's `minSdk` is 23 or lower, use 2.6.0 to 2.9.0. 2.10.0 doesn't load on Android 6.0 (API 23) and earlier, and `SendbirdChat.init()` fails.
+        - With Conscrypt 2.7.0 or later, your app's other connections may also use PQC, because the SDK sets Conscrypt as the app's default security provider.
 ## v4.36.0 (Apr 08, 2026)
 ### Features
 - Updated chat sdk to version 4.36.0
